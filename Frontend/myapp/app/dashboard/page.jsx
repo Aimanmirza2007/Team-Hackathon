@@ -45,13 +45,15 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-blue-900 p-4">
-      <div className="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+    <div className="min-h-screen  bg-teal-800 p-4">
+      <div className="max-w-xl mx-auto bg-[#f7f4f460] p-6 rounded-xl shadow-lg">
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-bold">Your To-Do List</h1>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-pink-900 via-[#ececec86] to-pink-900 bg-clip-text text-transparent">
+          Welcome to TODO app
+        </h1>
           <button
             onClick={logout}
-            className="text-sm text-red-600 hover:underline"
+            className="text-sm text-white px-5 py-3 bg-pink-800 cursor-pointer"
           >
             Logout
           </button>
@@ -63,11 +65,11 @@ export default function Dashboard() {
             value={taskInput}
             onChange={(e) => setTaskInput(e.target.value)}
             placeholder="Enter a task"
-            className="flex-1 border p-2 rounded"
+            className="flex-1 border border-white text-pink-900 p-2 rounded focus:ring-2 focus:ring-pink-500 focus:outline-none"
           />
           <button
             onClick={addTask}
-            className="bg-blue-600 text-white px-4 rounded hover:bg-blue-700"
+            className=" text-white px-4 rounded cursor-pointer bg-pink-800"
           >
             Add
           </button>
@@ -77,14 +79,14 @@ export default function Dashboard() {
           {tasks.map((task) => (
             <li
               key={task.id}
-              className="flex justify-between items-center bg-gray-100 p-2 rounded"
+              className="flex justify-between items-center text-pink-900 bg-gray-100 px-4 py-3 rounded"
             >
               {editingId === task.id ? (
                 <input
                   type="text"
                   value={editingText}
                   onChange={(e) => setEditingText(e.target.value)}
-                  className="flex-1 mr-2 p-1 border rounded"
+                  className="flex-1 mr-2 py-2 px-3 border rounded "
                 />
               ) : (
                 <span className="flex-1">{task.text}</span>
@@ -94,13 +96,13 @@ export default function Dashboard() {
                 <>
                   <button
                     onClick={saveEdit}
-                    className="text-green-600 hover:underline mx-1"
+                    className="text-green-600 hover:underline mx-1 cursor-pointer"
                   >
                     Save
                   </button>
                   <button
                     onClick={cancelEdit}
-                    className="text-gray-600 hover:underline"
+                    className="text-gray-600 hover:underline cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -109,13 +111,13 @@ export default function Dashboard() {
                 <>
                   <button
                     onClick={() => startEditing(task.id, task.text)}
-                    className="text-yellow-600 hover:underline mx-1"
+                    className="text-yellow-600 hover:underline mx-1 cursor-pointer"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => deleteTask(task.id)}
-                    className="text-red-600 hover:underline"
+                    className="text-red-600 hover:underline cursor-pointer"
                   >
                     Delete
                   </button>

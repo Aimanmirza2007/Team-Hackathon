@@ -29,37 +29,60 @@ export default function Login() {
     }
   };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-yellow-300 to-blue-900 p-4">
-      <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-4">Login</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            name="email"
-            type="email"
-            placeholder="Email"
-            required
-            className="w-full border p-2 rounded"
-            onChange={handleChange}
-          />
-          <input
-            name="password"
-            type="password"
-            placeholder="Password"
-            required
-            className="w-full border p-2 rounded"
-            onChange={handleChange}
-          />
+    <div className="max-h-screen bg-teal-800 flex items-center justify-center p-4">
+      <div className=" bg-[#f7f4f460]  rounded-xl w-full max-w-md p-8 border border-white">
+        <h2 className="text-3xl font-bold text-center text-pink-900 mb-6">
+          Login
+        </h2>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label
+              htmlFor="email"
+              className="block mb-1 text-lg font-semibold text-pink-800"
+            >
+              Email
+            </label>
+            <input
+              name="email"
+              type="email"
+              id="email"
+              required
+              placeholder="Enter your email"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500 focus:outline-none"
+              onChange={handleChange}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="password"
+              className="block mb-1 text-lg font-semibold text-pink-800"
+            >
+              Password
+            </label>
+            <input
+              name="password"
+              type="password"
+              id="password"
+              required
+              placeholder="Enter your password"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-500 focus:outline-none"
+              onChange={handleChange}
+            />
+          </div>
           <button
             type="submit"
-            className="w-full bg-yellow-600 text-white py-2
-             rounded hover:bg-yellow-700"
+            className="w-full py-2 cursor-pointer font-semibold text-white rounded-md bg-gradient-to-r from-pink-900 to-pink-700 hover:from-pink-800 hover:to-pink-600 transition"
           >
             Login
           </button>
         </form>
-        <p className="mt-4 text-center text-sm">
-          Don't have an account?{" "}
-          <a href="/signup" className="text-blue-600 hover:underline">
+
+        <p className="text-sm text-center text-gray-600 mt-6">
+          Don&apos;t have an account?{" "}
+          <a
+            href="/signup"
+            className="text-pink-800 font-semibold hover:underline"
+          >
             Sign Up
           </a>
         </p>
